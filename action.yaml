@@ -94,6 +94,7 @@ runs:
       ocm_comprepouser: ${{ inputs.comprepo_user }}
       ocm_comprepopassword: ${{ inputs.comprepo_password }}
       ocm_force:  ${{ inputs.force_push }}
+      ocm_action: ${{ inputs.action }}
     run: |
-      echo "path: ${{ github.action_path }}"
-      "${{ github.action_path }}/action.sh" "${{ inputs.action }}"
+      echo "path: ${GITHUB_ACTION_PATH}"
+      "${GITHUB_ACTION_PATH}/action.sh" "${ocm_action}"
